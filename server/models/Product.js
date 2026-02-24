@@ -18,7 +18,7 @@ const ProductSchema = new mongoose.Schema({
   category: {
     type: String,
     required: true,
-    enum: ['Formal', 'Casual', 'Evening', 'Business', 'Party', 'Sports', 'Traditional', 'Other']
+    enum: ['Mountain', 'Road', 'Electric', 'Gravel', 'Accessories', 'Components', 'Maintenance', 'Other']
   },
   imageUrl: {
     type: String,

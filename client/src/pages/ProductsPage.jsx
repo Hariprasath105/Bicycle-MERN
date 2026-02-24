@@ -19,31 +19,31 @@ const ProductsPage = () => {
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
   const [sortBy, setSortBy] = useState('name');
   const [showFilters, setShowFilters] = useState(false);
-  const [priceRange, setPriceRange] = useState({ min: 0, max: 2000 });
+  const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         console.log('Fetching products from API...');
         console.log('API base URL:', api.defaults.baseURL);
-        
+
         const response = await api.get('/products');
         console.log('API Response:', response);
         console.log('Products fetched:', response.data);
         console.log('Number of products:', response.data ? response.data.length : 0);
-        
+
         if (!response.data || !Array.isArray(response.data) || response.data.length === 0) {
           console.warn('No products returned from API or invalid data format');
           setError('No products found. The store might be empty.');
           setProducts([]);
         } else {
           setProducts(response.data);
-          
+
           // Extract unique categories
           const uniqueCategories = ['All', ...new Set(response.data.map(product => product.category))];
           setCategories(uniqueCategories);
         }
-        
+
         setLoading(false);
       } catch (err) {
         console.error('Error fetching products:', err);
@@ -60,26 +60,26 @@ const ProductsPage = () => {
   useEffect(() => {
     // Apply filters and sorting
     let result = [...products];
-    
+
     // Filter by category
     if (selectedCategory !== 'All') {
       result = result.filter(product => product.category === selectedCategory);
     }
-    
+
     // Filter by search term
     if (searchTerm) {
       const term = searchTerm.toLowerCase();
-      result = result.filter(product => 
-        product.name.toLowerCase().includes(term) || 
+      result = result.filter(product =>
+        product.name.toLowerCase().includes(term) ||
         product.description.toLowerCase().includes(term)
       );
     }
-    
+
     // Filter by price range
-    result = result.filter(product => 
+    result = result.filter(product =>
       product.price >= priceRange.min && product.price <= priceRange.max
     );
-    
+
     // Sort products
     switch (sortBy) {
       case 'price-asc':
@@ -94,15 +94,15 @@ const ProductsPage = () => {
       default: // name
         result.sort((a, b) => a.name.localeCompare(b.name));
     }
-    
+
     setFilteredProducts(result);
-    
+
     // Update URL search params
     const params = new URLSearchParams();
     if (selectedCategory !== 'All') params.set('category', selectedCategory);
     if (searchTerm) params.set('search', searchTerm);
     setSearchParams(params);
-    
+
   }, [products, selectedCategory, searchTerm, sortBy, priceRange, setSearchParams]);
 
   const handleSearch = (e) => {
@@ -127,32 +127,32 @@ const ProductsPage = () => {
     setSelectedCategory('All');
     setSearchTerm('');
     setSortBy('name');
-    setPriceRange({ min: 0, max: 2000 });
+    setPriceRange({ min: 0, max: 10000 });
     setSearchParams({});
   };
-  
+
   // Function to add a sample product (for testing)
   const addSampleProduct = async () => {
     try {
       const sampleProduct = {
-        name: "Sample Mountain Bike",
-        description: "This is a sample mountain bike added for testing purposes.",
-        price: 999.99,
-        category: "Bikes",
+        name: "Santa Cruz Hightower CC",
+        description: "The ultimate long-travel trail bike. Refined suspension and top-tier carbon construction.",
+        price: 8499.00,
+        category: "Mountain",
         imageUrl: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        stock: 10,
-        rating: 4.5,
-        numReviews: 15,
+        stock: 2,
+        rating: 5.0,
+        numReviews: 8,
         featured: true
       };
-      
+
       const response = await api.post('/products', sampleProduct);
       console.log('Sample product added:', response.data);
-      
+
       // Refresh products list
       const productsResponse = await api.get('/products');
       setProducts(productsResponse.data);
-      
+
       alert('Sample product added successfully!');
     } catch (error) {
       console.error('Error adding sample product:', error);
@@ -182,12 +182,12 @@ const ProductsPage = () => {
     <div className="container mx-auto px-4 py-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
         <h1 className="text-3xl font-bold">Our Products</h1>
-        
+
         <div className="mt-4 md:mt-0 w-full md:w-auto flex">
           <div className="flex-grow mr-2">
-            <SearchBar 
-              initialValue={searchTerm} 
-              onSearch={setSearchTerm} 
+            <SearchBar
+              initialValue={searchTerm}
+              onSearch={setSearchTerm}
             />
           </div>
           <button
@@ -198,7 +198,7 @@ const ProductsPage = () => {
             <AdjustmentsHorizontalIcon className="h-5 w-5 mr-1" />
             <span className="hidden sm:inline">Filters</span>
           </button>
-          
+
           {isAdmin && (
             <>
               <Link
@@ -219,7 +219,7 @@ const ProductsPage = () => {
           )}
         </div>
       </div>
-      
+
       {/* Filters Section */}
       {showFilters && (
         <div className="bg-white rounded-lg shadow-md p-4 mb-6">
@@ -232,17 +232,17 @@ const ProductsPage = () => {
               Reset All
             </button>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Categories */}
             <div>
-              <CategoryFilter 
+              <CategoryFilter
                 categories={categories}
                 selectedCategory={selectedCategory}
                 onCategoryChange={handleCategoryChange}
               />
             </div>
-            
+
             {/* Price Range */}
             <div>
               <h3 className="font-medium mb-2">Price Range</h3>
@@ -255,8 +255,8 @@ const ProductsPage = () => {
                     type="range"
                     id="min-price"
                     min="0"
-                    max="2000"
-                    step="50"
+                    max="10000"
+                    step="100"
                     value={priceRange.min}
                     onChange={(e) => handlePriceChange(e, 'min')}
                     className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
@@ -270,8 +270,8 @@ const ProductsPage = () => {
                     type="range"
                     id="max-price"
                     min="0"
-                    max="2000"
-                    step="50"
+                    max="10000"
+                    step="100"
                     value={priceRange.max}
                     onChange={(e) => handlePriceChange(e, 'max')}
                     className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
@@ -279,7 +279,7 @@ const ProductsPage = () => {
                 </div>
               </div>
             </div>
-            
+
             {/* Sort By */}
             <div>
               <h3 className="font-medium mb-2">Sort By</h3>
@@ -297,7 +297,7 @@ const ProductsPage = () => {
           </div>
         </div>
       )}
-      
+
       {/* Results Count */}
       <div className="mb-6">
         <p className="text-gray-600">
@@ -306,7 +306,7 @@ const ProductsPage = () => {
           {searchTerm && ` matching "${searchTerm}"`}
         </p>
       </div>
-      
+
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
         <div className="bg-white rounded-lg shadow-md p-8 text-center">

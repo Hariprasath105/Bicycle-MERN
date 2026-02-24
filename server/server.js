@@ -27,12 +27,12 @@ app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   res.setHeader('Access-Control-Allow-Credentials', 'true');
-  
+
   // Handle preflight requests
   if (req.method === 'OPTIONS') {
     return res.sendStatus(200);
   }
-  
+
   next();
 });
 
@@ -62,13 +62,13 @@ app.get('/api/test-products', (req, res) => {
 
 // Basic routes for testing
 app.get('/', (req, res) => {
-  res.send('Dress Shop API is running');
+  res.send('Bicycle Garage API is running');
 });
 
 // CORS test endpoint
 app.get('/api/cors-test', (req, res) => {
-  res.json({ 
-    success: true, 
+  res.json({
+    success: true,
     message: 'CORS is working properly',
     timestamp: new Date().toISOString()
   });
@@ -79,7 +79,7 @@ app.get('/api/products-test', async (req, res) => {
   try {
     const Product = require('./models/Product');
     const products = await Product.find({}).limit(10);
-    
+
     res.json({
       success: true,
       count: products.length,
@@ -88,8 +88,8 @@ app.get('/api/products-test', async (req, res) => {
     });
   } catch (error) {
     console.error('Error in products test endpoint:', error);
-    res.status(500).json({ 
-      success: false, 
+    res.status(500).json({
+      success: false,
       message: error.message,
       timestamp: new Date().toISOString()
     });
@@ -100,8 +100,8 @@ app.get('/api/products-test', async (req, res) => {
 app.post('/api/test', (req, res) => {
   try {
     console.log('Test endpoint called with body:', req.body);
-    res.json({ 
-      success: true, 
+    res.json({
+      success: true,
       message: 'Test endpoint working',
       receivedData: req.body,
       timestamp: new Date().toISOString()

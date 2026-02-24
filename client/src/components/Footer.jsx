@@ -9,12 +9,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Company Info */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Dress Shop</h3>
+            <h3 className="text-lg font-semibold mb-4 text-primary-200">BICYCLE GARAGE</h3>
             <p className="text-gray-300 mb-4">
-              Your one-stop shop for quality men's fashion and clothing.
+              Premium bicycles, components, and professional maintenance for every cycling enthusiast.
             </p>
             <p className="text-gray-300">
-              © {currentYear} Dress Shop. All rights reserved.
+              © {currentYear} Bicycle Garage. All rights reserved.
             </p>
           </div>
 
@@ -41,9 +41,9 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact Us</h3>
             <ul className="space-y-2 text-gray-300">
-              <li>123 Fashion Street, Style City</li>
+              <li>456 Velocity Avenue, Gears Town</li>
               <li>Phone: (123) 456-7890</li>
-              <li>Email: info@dressshop.com</li>
+              <li>Email: service@bicyclegarage.com</li>
             </ul>
             <div className="mt-4 flex space-x-4">
               <a href="#" className="text-gray-300 hover:text-white">

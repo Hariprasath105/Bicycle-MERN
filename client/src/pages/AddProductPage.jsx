@@ -9,7 +9,7 @@ const AddProductPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
-  
+
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -21,15 +21,15 @@ const AddProductPage = () => {
   });
 
   const categories = [
-    'Bikes', 
-    'Frames', 
-    'Brakes', 
-    'Drivetrain', 
-    'Wheels', 
-    'Suspension', 
-    'Handlebars', 
-    'Accessories', 
-    'Apparel', 
+    'Mountain',
+    'Road',
+    'Electric',
+    'Gravel',
+    'Hybrid',
+    'Accessories',
+    'Components',
+    'Maintenance',
+    'Apparel',
     'Other'
   ];
 
@@ -58,7 +58,7 @@ const AddProductPage = () => {
       const response = await api.post('/products', productData);
       console.log('Product created:', response.data);
       setSuccess(true);
-      
+
       // Reset form
       setFormData({
         name: '',
@@ -69,7 +69,7 @@ const AddProductPage = () => {
         stock: '',
         featured: false
       });
-      
+
       // Redirect after 2 seconds
       setTimeout(() => {
         navigate('/products');
@@ -95,19 +95,19 @@ const AddProductPage = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-6">Add New Product</h1>
-      
+
       {success && (
         <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
           <p>Product created successfully! Redirecting...</p>
         </div>
       )}
-      
+
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
           <p>{error}</p>
         </div>
       )}
-      
+
       <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-md p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Name */}
@@ -125,7 +125,7 @@ const AddProductPage = () => {
               className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
-          
+
           {/* Price */}
           <div>
             <label htmlFor="price" className="block text-gray-700 font-medium mb-2">
@@ -143,7 +143,7 @@ const AddProductPage = () => {
               className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
-          
+
           {/* Category */}
           <div>
             <label htmlFor="category" className="block text-gray-700 font-medium mb-2">
@@ -163,7 +163,7 @@ const AddProductPage = () => {
               ))}
             </select>
           </div>
-          
+
           {/* Stock */}
           <div>
             <label htmlFor="stock" className="block text-gray-700 font-medium mb-2">
@@ -180,7 +180,7 @@ const AddProductPage = () => {
               className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
-          
+
           {/* Image URL */}
           <div className="md:col-span-2">
             <label htmlFor="imageUrl" className="block text-gray-700 font-medium mb-2">
@@ -197,7 +197,7 @@ const AddProductPage = () => {
               className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
-          
+
           {/* Description */}
           <div className="md:col-span-2">
             <label htmlFor="description" className="block text-gray-700 font-medium mb-2">
@@ -213,7 +213,7 @@ const AddProductPage = () => {
               className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
             ></textarea>
           </div>
-          
+
           {/* Featured */}
           <div className="md:col-span-2">
             <div className="flex items-center">
@@ -234,7 +234,7 @@ const AddProductPage = () => {
             </p>
           </div>
         </div>
-        
+
         <div className="mt-6 flex justify-end">
           <button
             type="button"

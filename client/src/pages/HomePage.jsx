@@ -14,12 +14,12 @@ const HomePage = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        
+
         // Fetch all products for categories and top rated
         const productsRes = await api.get('/products');
         console.log('Home page products:', productsRes.data);
         console.log('Products count:', productsRes.data ? productsRes.data.length : 0);
-        
+
         // Check if we have valid product data
         if (!productsRes.data || !Array.isArray(productsRes.data) || productsRes.data.length === 0) {
           console.error('No products returned from API or invalid data format');
@@ -28,16 +28,16 @@ const HomePage = () => {
           setCategories([]);
           return;
         }
-        
+
         // Get unique categories
         const uniqueCategories = [...new Set(productsRes.data.map(product => product.category))];
         setCategories(uniqueCategories);
-        
+
         // Fetch featured products from dedicated endpoint
         try {
           const featuredRes = await api.get('/products/featured');
           console.log('Featured products:', featuredRes.data);
-          
+
           if (featuredRes.data && featuredRes.data.length > 0) {
             setFeaturedProducts(featuredRes.data);
           } else {
@@ -59,7 +59,7 @@ const HomePage = () => {
           });
           setFeaturedProducts(sortedByDate.slice(0, 4));
         }
-        
+
         // Get top rated products
         const sortedByRating = [...productsRes.data].sort((a, b) => b.rating - a.rating);
         setTopRatedProducts(sortedByRating.slice(0, 4));
@@ -75,14 +75,13 @@ const HomePage = () => {
 
   // Category images mapping
   const categoryImages = {
-    'Formal': 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    'Casual': 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    'Evening': 'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    'Business': 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    'Party': 'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    'Sports': 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    'Traditional': 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    'Other': 'https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+    'Mountain': 'https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    'Road': 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    'Electric': 'https://images.unsplash.com/photo-1532298229144-0ee0c9e910b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    'Accessories': 'https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    'Components': 'https://images.unsplash.com/photo-1511994298241-608e28f14f4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    'Maintenance': 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+    'Other': 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
   };
 
   // We're using the imported ProductCard component instead of defining a local one
@@ -90,35 +89,38 @@ const HomePage = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary-700 to-primary-900 text-white py-16 rounded-lg mb-12">
-        <div className="container mx-auto px-4 flex flex-col md:flex-row items-center">
+      <section className="bg-gradient-to-r from-gray-900 via-primary-800 to-gray-900 text-white py-16 rounded-lg mb-12 shadow-2xl relative overflow-hidden">
+        <div className="absolute inset-0 opacity-20 pointer-events-none">
+          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        </div>
+        <div className="container mx-auto px-4 flex flex-col md:flex-row items-center relative z-10">
           <div className="md:w-1/2 mb-8 md:mb-0">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Premium Dresses & Fashion
+            <h1 className="text-4xl md:text-5xl font-black mb-4 tracking-tighter italic">
+              UPGRADE YOUR RIDE
             </h1>
-            <p className="text-xl mb-6">
-              Discover elegant dresses and fashion from top designers. Fast shipping and expert styling support.
+            <p className="text-xl mb-6 text-primary-100">
+              Premium bicycles, high-performance components, and professional maintenance for the serious rider.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/products"
-                className="bg-white text-primary-700 px-6 py-3 rounded-md font-medium hover:bg-primary-100 inline-block"
+                className="bg-white text-primary-900 px-8 py-4 rounded-md font-bold hover:bg-primary-100 inline-block transition-all transform hover:scale-105"
               >
-                Shop All Products
+                BROWSE GEAR
               </Link>
               <Link
-                to="/products?category=Formal"
-                className="bg-transparent border-2 border-white text-white px-6 py-3 rounded-md font-medium hover:bg-white hover:bg-opacity-10 inline-block"
+                to="/products?category=Mountain"
+                className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-md font-bold hover:bg-white hover:bg-opacity-10 inline-block transition-all"
               >
-                Browse Dresses
+                MTB SPECIALS
               </Link>
             </div>
           </div>
           <div className="md:w-1/2 flex justify-center">
             <img
-              src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-              alt="Dresses"
-              className="rounded-lg max-h-96 object-cover shadow-lg"
+              src="https://images.unsplash.com/photo-1532298229144-0ee0c9e910b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+              alt="Bicycle Garage Hero"
+              className="rounded-lg max-h-96 object-cover shadow-2xl border-4 border-primary-500/30 transform -rotate-2 hover:rotate-0 transition-transform duration-500"
             />
           </div>
         </div>
@@ -137,11 +139,11 @@ const HomePage = () => {
               <ArrowRightIcon className="h-5 w-5 ml-1" />
             </Link>
           </div>
-          
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {categories.slice(0, 4).map((category) => (
-              <Link 
-                key={category} 
+              <Link
+                key={category}
                 to={`/products?category=${category}`}
                 className="relative group overflow-hidden rounded-lg shadow-md"
               >
@@ -179,7 +181,7 @@ const HomePage = () => {
               <ArrowRightIcon className="h-5 w-5 ml-1" />
             </Link>
           </div>
-          
+
           {loading ? (
             <div className="flex justify-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-600"></div>
@@ -211,7 +213,7 @@ const HomePage = () => {
               <ArrowRightIcon className="h-5 w-5 ml-1" />
             </Link>
           </div>
-          
+
           {loading ? (
             <div className="flex justify-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-600"></div>
@@ -233,47 +235,47 @@ const HomePage = () => {
       {/* Why Choose Us */}
       <section className="mb-16 bg-gray-50 py-16 rounded-lg">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Why Choose Dress Shop</h2>
-          
+          <h2 className="text-3xl font-bold mb-12 text-center">Fuel Your Passion</h2>
+
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="text-center bg-white p-6 rounded-lg shadow-md">
+            <div className="text-center bg-white p-6 rounded-lg shadow-md border-b-4 border-primary-500">
               <div className="bg-primary-100 text-primary-700 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Premium Quality</h3>
-              <p className="text-gray-600">We source only the highest quality dresses from trusted designers.</p>
+              <h3 className="text-xl font-semibold mb-2">Pro Gear</h3>
+              <p className="text-gray-600">We stock only the best brands tested by professional riders.</p>
             </div>
-            
-            <div className="text-center bg-white p-6 rounded-lg shadow-md">
+
+            <div className="text-center bg-white p-6 rounded-lg shadow-md border-b-4 border-primary-500">
               <div className="bg-primary-100 text-primary-700 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Fast Shipping</h3>
-              <p className="text-gray-600">Get your orders quickly with our expedited shipping options.</p>
+              <h3 className="text-xl font-semibold mb-2">Expert Service</h3>
+              <p className="text-gray-600">Full maintenance and custom builds by certified mechanics.</p>
             </div>
-            
-            <div className="text-center bg-white p-6 rounded-lg shadow-md">
+
+            <div className="text-center bg-white p-6 rounded-lg shadow-md border-b-4 border-primary-500">
               <div className="bg-primary-100 text-primary-700 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Expert Support</h3>
-              <p className="text-gray-600">Our team of fashion experts is here to help with any questions.</p>
+              <h3 className="text-xl font-semibold mb-2">Fast Delivery</h3>
+              <p className="text-gray-600">Secure shipping with real-time tracking for your peace of mind.</p>
             </div>
-            
-            <div className="text-center bg-white p-6 rounded-lg shadow-md">
+
+            <div className="text-center bg-white p-6 rounded-lg shadow-md border-b-4 border-primary-500">
               <div className="bg-primary-100 text-primary-700 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Secure Shopping</h3>
-              <p className="text-gray-600">Shop with confidence with our secure payment processing.</p>
+              <h3 className="text-xl font-semibold mb-2">Ride Ready</h3>
+              <p className="text-gray-600">Bicycles arrive 95% assembled and ready to hit the pavement.</p>
             </div>
           </div>
         </div>
@@ -286,7 +288,7 @@ const HomePage = () => {
           <p className="text-lg mb-8 max-w-2xl mx-auto">
             Subscribe to our newsletter to receive updates on new products, special offers, and fashion tips.
           </p>
-          
+
           <form className="max-w-md mx-auto flex">
             <input
               type="email"
